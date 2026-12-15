@@ -7,7 +7,7 @@ on:
 
 env:
   # Path to the solution file relative to the root of the project.
-  SOLUTION_FILE_PATH: build/VC17/MinHookVC17.sln
+  SOLUTION_FILE_PATH: build/VC18/MinHookVC18.sln
 
   # Configuration type to build.
   # You can convert this to a build matrix if you need coverage of multiple configuration types.
@@ -19,10 +19,10 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Add MSBuild to PATH
-        uses: microsoft/setup-msbuild@v2
+        uses: microsoft/setup-msbuild@v3
 
       - name: Build Win32
         # Add additional options to the MSBuild command line here (like platform or verbosity level).
@@ -43,7 +43,7 @@ jobs:
           cp -r include "${{ runner.temp }}/artifacts/include"
 
       - name: Package bin
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: MinHook_bin
           path: |
@@ -51,7 +51,7 @@ jobs:
             ${{ runner.temp }}/artifacts/include/
 
       - name: Package lib
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: MinHook_lib
           path: |
