@@ -38,8 +38,8 @@ jobs:
         shell: bash
         run: |
           mkdir "${{ runner.temp }}/artifacts"
-          mv "build/VC17/bin/${{ env.BUILD_CONFIGURATION }}" "${{ runner.temp }}/artifacts/bin"
-          mv "build/VC17/lib/${{ env.BUILD_CONFIGURATION }}" "${{ runner.temp }}/artifacts/lib"
+          mv "build/VC18/bin/${{ env.BUILD_CONFIGURATION }}" "${{ runner.temp }}/artifacts/bin"
+          mv "build/VC18/lib/${{ env.BUILD_CONFIGURATION }}" "${{ runner.temp }}/artifacts/lib"
           cp -r include "${{ runner.temp }}/artifacts/include"
 
       - name: Package bin
